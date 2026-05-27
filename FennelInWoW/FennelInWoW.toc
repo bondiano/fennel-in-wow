@@ -1,0 +1,10 @@
+## Interface: 20505
+## Title: Fennel|cff7fbfffInWoW|r
+## Notes: Run Fennel (a Lisp that compiles to Lua) live in-game via /fnl
+## Author: bondiano
+## Version: 1.0.0
+## IconTexture: Interface\Icons\INV_Misc_Herb_Felblossom
+## X-Fennel-Version: 1.6.1
+
+Libs\fennel.lua
+Core.lua

@@ -1,0 +1,63 @@
+version: '3'
+
+# Build the FennelInWoW addon: Fennel sources in src/ are compiled into the
+# shippable Lua under FennelInWoW/. Requires `fennel`, `luajit` and (for the
+# pinned compiler) nothing else -- the compiler is vendored in vendor/.
+
+vars:
+  FENNEL_VERSION: '1.6.1'
+  ADDONS: '/Applications/World of Warcraft/_anniversary_/Interface/AddOns'
+
+tasks:
+  default:
+    desc: Build everything (embed compiler + compile glue)
+    deps: [build]
+
+  build:
+    desc: Compile all Fennel sources into the shippable addon
+    deps: [embed, compile]
+
+  embed:
+    desc: Embed the pinned Fennel compiler into FennelInWoW/Libs/fennel.lua
+    sources:
+      - vendor/fennel.lua
+      - src/shim.fnl
+      - build/embed.fnl
+    generates:
+      - FennelInWoW/Libs/fennel.lua
+    cmds:
+      - fennel build/embed.fnl
+
+  compile:
+    desc: Compile src/core.fnl into FennelInWoW/Core.lua
+    sources:
+      - src/core.fnl
+      - vendor/fennel.lua
+      - build/compile.fnl
+    generates:
+      - FennelInWoW/Core.lua
+    cmds:
+      - fennel build/compile.fnl
+
+  test:
+    desc: Run the WoW-sandbox end-to-end test (luajit = Lua 5.1 API, like WoW)
+    deps: [build]
+    cmds:
+      - luajit test/run.lua
+
+  install:
+    desc: Symlink the addon into the WoW AddOns folder
+    cmds:
+      - ln -sfn "{{.ROOT_DIR}}/FennelInWoW" "{{.ADDONS}}/FennelInWoW"
+      - echo "linked -> {{.ADDONS}}/FennelInWoW"
+
+  vendor:
+    desc: Re-download the pinned Fennel compiler into vendor/
+    cmds:
+      - curl -fsSL "https://fennel-lang.org/downloads/fennel-{{.FENNEL_VERSION}}.lua" -o vendor/fennel.lua
+      - echo "vendored Fennel {{.FENNEL_VERSION}}"
+
+  clean:
+    desc: Remove generated Lua artifacts
+    cmds:
+      - rm -f FennelInWoW/Core.lua FennelInWoW/Libs/fennel.lua
