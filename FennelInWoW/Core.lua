@@ -1,7 +1,7 @@
 -- FennelInWoW/Core.lua -- GENERATED from src/core.fnl by `task compile`.
 -- DO NOT EDIT; change the Fennel source and rebuild instead.
 
-local ADDON, ns = ...
+local _ADDON, ns = ...
 local fennel = (ns and ns.fennel)
 local CHAT = DEFAULT_CHAT_FRAME
 local PROMPT = "|cff7fbfff"
@@ -32,7 +32,7 @@ local function boot_3f()
 end
 if boot_3f() then
   local env = _G
-  env["___replLocals___"] = {}
+  env.___replLocals___ = {}
   local scope = fennel.scope()
   for i, star in ipairs({"*1", "*2", "*3"}) do
     local mangled = ("_" .. i)
@@ -185,7 +185,7 @@ if boot_3f() then
   end
   SLASH_FENNEL1 = "/fnl"
   SLASH_FENNEL2 = "/fennel"
-  SlashCmdList["FENNEL"] = evaluate
+  SlashCmdList.FENNEL = evaluate
   return emit(string.format("|cff9fe88aFennelInWoW|r loaded -- Fennel %s. Type |cff7fbfff/fnl <code>|r.", (fennel.version or "?")))
 else
   return nil

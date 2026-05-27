@@ -20,7 +20,7 @@
 ;;; This file is the SOURCE. It is compiled to FennelInWoW/Core.lua by the
 ;;; build (see Taskfile.yml / build/compile.fnl); WoW loads the .lua.
 
-(local (ADDON ns) ...)
+(local (_ADDON ns) ...)
 (local fennel (and ns ns.fennel))
 
 ;; Chat output and the REPL transcript colours.
@@ -60,7 +60,7 @@
   ;; Evaluate against WoW's real globals. `___replLocals___` holds top-level
   ;; locals and the *1/*2/*3 history so they survive between /fnl commands.
   (local env _G)
-  (tset env :___replLocals___ {})
+  (set env.___replLocals___ {})
 
   ;; One long-lived compiler scope keeps locals' manglings stable across forms.
   (local scope (fennel.scope))
@@ -99,9 +99,9 @@
   ;; Push a value onto the *1/*2/*3 history (most-recent first), as the repl does.
   (fn remember [value]
     (let [r env.___replLocals___]
-      (tset r "*3" (. r "*2"))
-      (tset r "*2" (. r "*1"))
-      (tset r "*1" value)))
+      (set r.*3 (. r "*2"))
+      (set r.*2 (. r "*1"))
+      (set r.*1 value)))
 
   ;; Compile + run one line, returning {:text ... :err bool}. Compile errors are
   ;; pinpointed with WoW colour codes (Fennel's default ANSI escapes are gibberish
@@ -142,7 +142,7 @@
 
   (global SLASH_FENNEL1 "/fnl")
   (global SLASH_FENNEL2 "/fennel")
-  (tset SlashCmdList "FENNEL" evaluate)
+  (set SlashCmdList.FENNEL evaluate)
 
   (emit (string.format
           "|cff9fe88aFennelInWoW|r loaded -- Fennel %s. Type |cff7fbfff/fnl <code>|r."
